@@ -1,0 +1,30 @@
+# Veröffentlicht den vorbereiteten Installer. Nur von Hand: Actions → "Beta veröffentlichen" → Run workflow.
+# Der Installer liegt vorbereitet im Zweig "installer", zusammen mit Version, Prüfsumme und Beschreibung.
+name: Beta veröffentlichen
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: veroeffentlichen
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Nur vom Hauptstand (main)
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::Veröffentlichen geht nur von main."
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: installer
+      - name: Installer prüfen
+        run: sha256sum -c SHA256
+      - name: Veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(tr -d '\r\n ' < VERSION)
+          gh release create "v$V" Livery-Creator-Setup.exe --repo "$GITHUB_REPOSITORY" --target main --prerelease --title "Livery Creator $V (Beta)" --notes-file NOTIZEN.md
