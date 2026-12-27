@@ -1,8 +1,6 @@
-**Neu in 0.9.3**
+**Neu in 0.9.4**
 
-- Läuft wieder mit Le Mans Ultimate 1.5: Das Spiel hat die Kamera-Knöpfe im Showroom verschoben, das Programm sucht sie jetzt selbst im Bild.
-- Die ständige Aufforderung, 0.9.2 zu installieren, ist weg.
-- LMU wird auch gefunden, wenn es im Vollbild minimiert ist. Verdeckt etwas das Spiel, sagt das Programm Bescheid.
-- Der Programmcode ist jetzt wirklich geschützt. In der 0.9.2 fehlte dieser Schutz noch.
+- Autos werden auch in Le Mans Ultimate 1.5 in der richtigen Größe eingemessen. Seit dem Spiel-Update kann die Kamera näher ans Auto, dadurch konnte es zu groß berechnet werden.
+- Wurde ein Auto schon mit falscher Größe eingemessen, misst das Programm es beim nächsten Start von selbst neu ein.
 
 **Installation:** Im Programm auf „Jetzt installieren“ drücken oder `Livery-Creator-Setup.exe` herunterladen und starten. Der Installer ist noch nicht signiert, deshalb kann Windows vor einem unbekannten Herausgeber warnen.
